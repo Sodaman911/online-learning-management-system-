@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instructor Dashboard | LearnHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">LearnHub<span>.</span></a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="#" onclick="logout(); return false;">Logout</a>
+    </nav>
+</header>
+
+<main class="student-dashboard">
+
+    <!-- WELCOME SECTION -->
+    <section class="dashboard-welcome">
+        <div>
+            <p class="dashboard-label">INSTRUCTOR PORTAL</p>
+            <h1 id="instructorWelcome">Welcome, Instructor!</h1>
+            <p>Manage your courses, lessons, and students from one place.</p>
+        </div>
+
+        <div class="welcome-icon">👨‍🏫</div>
+    </section>
+
+
+    <!-- PROFILE SECTION -->
+    <section class="dashboard-overview">
+        <h2>My Profile</h2>
+
+        <div class="dashboard-container">
+
+            <div class="dashboard-card">
+                <h3>Account Details</h3>
+                <p id="instructorName">Loading name...</p>
+                <p id="instructorEmail">Loading email...</p>
+                <p id="instructorRole">Loading role...</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Total Courses</h3>
+                <h2 id="totalCourses">0</h2>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CREATE COURSE SECTION -->
+    <section class="dashboard-overview">
+        <h2>Create a New Course</h2>
+        <p>Share your knowledge by creating a course for students.</p>
+
+        <form id="createCourseForm" class="auth-container">
+
+            <label for="courseTitle">Course Title</label>
+            <input
+                type="text"
+                id="courseTitle"
+                placeholder="Enter course title"
+                required
+            >
+
+            <label for="courseDescription">Course Description</label>
+            <textarea
+                id="courseDescription"
+                placeholder="Describe your course"
+                required
+            ></textarea>
+
+            <label for="courseCategory">Course Category</label>
+            <input
+                type="text"
+                id="courseCategory"
+                placeholder="e.g. Programming"
+                required
+            >
+
+            <label for="coursePrice">Course Price</label>
+            <input
+                type="number"
+                id="coursePrice"
+                min="0"
+                value="0"
+            >
+
+            <button type="submit">Create Course</button>
+
+            <p id="courseMessage"></p>
+
+        </form>
+    </section>
+
+
+    <!-- INSTRUCTOR COURSES SECTION -->
+    <section class="dashboard-overview">
+        <h2>My Courses</h2>
+        <p>View and manage the courses you have created.</p>
+
+        <div
+            id="instructorCourses"
+            class="dashboard-container"
+        >
+            <p>Loading your courses...</p>
+        </div>
+    </section>
+
+
+    <!-- ADD LESSON SECTION -->
+    <section class="dashboard-overview">
+        <h2>Add a Lesson</h2>
+        <p>Add learning materials to one of your courses.</p>
+
+        <form id="createLessonForm" class="auth-container">
+
+            <label for="lessonCourse">Select Course</label>
+            <select id="lessonCourse" required>
+                <option value="">Select a course</option>
+            </select>
+
+            <label for="lessonTitle">Lesson Title</label>
+            <input
+                type="text"
+                id="lessonTitle"
+                placeholder="Enter lesson title"
+                required
+            >
+
+            <label for="lessonDescription">Lesson Description</label>
+            <textarea
+                id="lessonDescription"
+                placeholder="Describe this lesson"
+            ></textarea>
+
+            <label for="lessonVideo">Video URL</label>
+            <input
+                type="url"
+                id="lessonVideo"
+                placeholder="Paste a video URL"
+            >
+
+            <label for="lessonOrder">Lesson Order</label>
+            <input
+                type="number"
+                id="lessonOrder"
+                min="1"
+                placeholder="e.g. 1"
+                required
+            >
+
+            <button type="submit">Add Lesson</button>
+
+            <p id="lessonMessage"></p>
+
+        </form>
+    </section>
+
+
+    <!-- MANAGE COURSE LESSONS SECTION -->
+    <section class="dashboard-overview">
+        <h2>Manage Course Lessons</h2>
+        <p>View, edit, and delete lessons from your courses.</p>
+
+        <label for="manageLessonCourse">Select Course</label>
+
+        <select id="manageLessonCourse">
+            <option value="">Select a course</option>
+        </select>
+
+        <div
+            id="manageLessonsContainer"
+            class="dashboard-container"
+        >
+            <p>Select a course to manage its lessons.</p>
+        </div>
+    </section>
+
+
+    <!-- ENROLLED STUDENTS SECTION -->
+    <section class="dashboard-overview">
+        <h2>Enrolled Students</h2>
+        <p>Choose one of your courses to view its enrolled students.</p>
+
+        <label for="studentCourse">Select Course</label>
+
+        <select id="studentCourse">
+            <option value="">Select a course</option>
+        </select>
+
+        <div
+            id="enrolledStudents"
+            class="dashboard-container"
+        >
+            <p>Select a course to view students.</p>
+        </div>
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 LearnHub. All Rights Reserved.</p>
+</footer>
+
+
+<!-- JAVASCRIPT -->
+<script src="script.js"></script>
+<script src="instructor-dashboard.js"></script>
+
+</body>
+</html>
