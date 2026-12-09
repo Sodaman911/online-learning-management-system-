@@ -1,6 +1,6 @@
 ﻿
 
-const API_URL = "http://localhost:3000/api";
+const API_URL = "https://pathshala-backend-2lo7.onrender.com/api";
 
 console.log("Pathshala JavaScript loaded!");
 
@@ -734,4 +734,5 @@ function logout() {
     window.location.href = "login.html";
 
 }
+
 
