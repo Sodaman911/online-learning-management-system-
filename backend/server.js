@@ -8,6 +8,8 @@ const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
 const courseRoutes = require("./routes/courseRoutes");
 const enrollmentRoutes = require("./routes/enrollmentRoutes");
+const lessonRoutes = require("./routes/lessonRoutes");
+const progressRoutes = require("./routes/progressRoutes");
 
 const app = express();
 
@@ -23,17 +25,13 @@ app.get("/", (req, res) => {
     res.send("Online LMS Backend is Running!");
 });
 
-// Authentication routes
+// API routes
 app.use("/api/auth", authRoutes);
-
-// User routes
 app.use("/api/users", userRoutes);
-
-// Course routes
 app.use("/api/courses", courseRoutes);
-
-// Enrollment routes
 app.use("/api/enrollments", enrollmentRoutes);
+app.use("/api/lessons", lessonRoutes);
+app.use("/api/progress", progressRoutes);
 
 // Start server
 const PORT = 3000;
@@ -47,6 +45,8 @@ const startServer = async () => {
 };
 
 startServer();
+
+
 
 
 

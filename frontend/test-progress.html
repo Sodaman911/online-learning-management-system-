@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Student Progress</title>
+</head>
+<body>
+
+    <h1>Student Progress Testing</h1>
+
+    <h2>1. Student Login</h2>
+
+    <input type="email" id="email" placeholder="Student Email">
+    <input type="password" id="password" placeholder="Student Password">
+    <button onclick="login()">Login</button>
+
+    <p id="loginMessage"></p>
+
+    <hr>
+
+    <h2>2. Mark Lesson as Completed</h2>
+
+    <input
+        type="text"
+        id="lessonId"
+        value="6b19836f9396c03733245d6c"
+        placeholder="Lesson ID"
+    >
+
+    <button onclick="completeLesson()">Complete Lesson</button>
+
+    <p id="completeMessage"></p>
+
+    <hr>
+
+    <h2>3. View Course Progress</h2>
+
+    <input
+        type="text"
+        id="courseId"
+        value="6b19726064b222e94b70e814"
+        placeholder="Course ID"
+    >
+
+    <button onclick="getProgress()">Check Progress</button>
+
+    <pre id="progressResult"></pre>
+
+    <script>
+
+        const API = "http://localhost:3000/api";
+
+        let token = "";
+
+        // Student login
+        async function login() {
+
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+
+            try {
+                const response = await fetch(`${API}/auth/login`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Login failed");
+                }
+
+                token = data.token;
+
+                document.getElementById("loginMessage").innerText =
+                    "Student logged in successfully!";
+
+            } catch (error) {
+                document.getElementById("loginMessage").innerText =
+                    error.message;
+            }
+        }
+
+        // Mark lesson completed
+        async function completeLesson() {
+
+            if (!token) {
+                alert("Please login first.");
+                return;
+            }
+
+            const lessonId = document.getElementById("lessonId").value;
+
+            try {
+                const response = await fetch(
+                    `${API}/progress/complete/${lessonId}`,
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Authorization": `Bearer ${token}`
+                        },
+                        body: JSON.stringify({})
+                    }
+                );
+
+                const data = await response.json();
+
+                document.getElementById("completeMessage").innerText =
+                    data.message || "Request completed.";
+
+            } catch (error) {
+                document.getElementById("completeMessage").innerText =
+                    error.message;
+            }
+        }
+
+        // Get course progress
+        async function getProgress() {
+
+            if (!token) {
+                alert("Please login first.");
+                return;
+            }
+
+            const courseId = document.getElementById("courseId").value;
+
+            try {
+                const response = await fetch(
+                    `${API}/progress/${courseId}`,
+                    {
+                        headers: {
+                            "Authorization": `Bearer ${token}`
+                        }
+                    }
+                );
+
+                const data = await response.json();
+
+                document.getElementById("progressResult").innerText =
+                    JSON.stringify(data, null, 2);
+
+            } catch (error) {
+                document.getElementById("progressResult").innerText =
+                    error.message;
+            }
+        }
+
+    </script>
+
+</body>
+</html>
