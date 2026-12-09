@@ -1,8 +1,8 @@
-
+﻿
 
 const API_URL = "http://localhost:3000/api";
 
-console.log("LearnHub JavaScript loaded!");
+console.log("Pathshala JavaScript loaded!");
 
 
 // =====================================
@@ -202,7 +202,7 @@ async function loadDashboard() {
             `Role: ${user.role}`;
 
         document.getElementById("dashboardEmail").textContent =
-            "Continue your learning journey with LearnHub.";
+            "Continue your learning journey with Pathshala.";
 
         // Load enrolled courses
         const enrollmentResponse = await fetch(
@@ -734,3 +734,4 @@ function logout() {
     window.location.href = "login.html";
 
 }
+

@@ -1,6 +1,6 @@
-
+﻿
 // =====================================
-// LEARNHUB INSTRUCTOR DASHBOARD
+// PATHSHALA INSTRUCTOR DASHBOARD
 // =====================================
 
 const instructorToken = sessionStorage.getItem("token");
@@ -633,3 +633,4 @@ document.getElementById("studentCourse")
         container.textContent = error.message;
     }
 });
+

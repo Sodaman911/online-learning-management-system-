@@ -1,6 +1,6 @@
-# LearnHub Frontend
+﻿# Pathshala Frontend
 
-LearnHub is an Online Learning Management System.
+Pathshala is an Online Learning Management System.
 
 ## Frontend Technologies
 - HTML
