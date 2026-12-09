@@ -1,8 +1,11 @@
 
 const express = require("express");
 const cors = require("cors");
+
 const connectDB = require("./config/db");
+
 const authRoutes = require("./routes/authRoutes");
+const userRoutes = require("./routes/userRoutes");
 
 const app = express();
 
@@ -21,6 +24,9 @@ app.get("/", (req, res) => {
 // Authentication routes
 app.use("/api/auth", authRoutes);
 
+// User routes
+app.use("/api/users", userRoutes);
+
 // Start server
 const PORT = 3000;
 
@@ -33,4 +39,5 @@ const startServer = async () => {
 };
 
 startServer();
+
 

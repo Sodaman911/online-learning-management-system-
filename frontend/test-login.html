@@ -2,81 +2,89 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Online LMS Login Test</title>
+    <title>Online LMS - Login Test</title>
 </head>
 <body>
 
-    <h2>Login to Online LMS</h2>
+    <h2>Login Test</h2>
 
     <form id="loginForm">
-
-        <input
-            type="email"
-            id="email"
-            placeholder="Email Address"
-            required
-        >
-
+        <input type="email" id="email" placeholder="Email" required>
         <br><br>
 
-        <input
-            type="password"
-            id="password"
-            placeholder="Password"
-            required
-        >
-
+        <input type="password" id="password" placeholder="Password" required>
         <br><br>
 
         <button type="submit">Login</button>
-
     </form>
 
+    <h3>Login Result</h3>
     <p id="message"></p>
 
+    <button id="profileBtn">Get My Profile</button>
+
+    <h3>Profile Information</h3>
+    <pre id="profile"></pre>
+
     <script>
-        const form = document.getElementById("loginForm");
+        let token = "";
 
-        form.addEventListener("submit", async function(event) {
-
+        // LOGIN
+        document.getElementById("loginForm").addEventListener("submit", async function(event) {
             event.preventDefault();
 
-            const loginData = {
-                email: document.getElementById("email").value,
-                password: document.getElementById("password").value
-            };
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
 
             try {
+                const response = await fetch("http://localhost:3000/api/auth/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ email, password })
+                });
 
-                const response = await fetch(
-                    "http://localhost:3000/api/auth/login",
-                    {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json"
-                        },
-                        body: JSON.stringify(loginData)
-                    }
-                );
+                const data = await response.json();
 
-                const result = await response.json();
-
-                document.getElementById("message").textContent =
-                    result.message;
+                document.getElementById("message").textContent = data.message;
 
                 if (response.ok) {
-                    console.log("Logged in user:", result.user);
+                    token = data.token;
                 }
 
             } catch (error) {
+                document.getElementById("message").textContent = "Login failed!";
+            }
+        });
 
-                document.getElementById("message").textContent =
-                    "Could not connect to the server.";
+        // GET USER PROFILE
+        document.getElementById("profileBtn").addEventListener("click", async function() {
 
+            if (!token) {
+                document.getElementById("profile").textContent = "Please login first.";
+                return;
             }
 
+            try {
+                const response = await fetch("http://localhost:3000/api/users/profile", {
+                    method: "GET",
+                    headers: {
+                        "Authorization": "Bearer " + token
+                    }
+                });
+
+                const data = await response.json();
+
+                document.getElementById("profile").textContent =
+                    JSON.stringify(data, null, 2);
+
+            } catch (error) {
+                document.getElementById("profile").textContent = "Failed to load profile.";
+            }
         });
     </script>
 
 </body>
 </html>
+
