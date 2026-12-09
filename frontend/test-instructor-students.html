@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Instructor - Enrolled Students</title>
+</head>
+<body>
+
+    <h2>Instructor Login</h2>
+
+    <input type="email" id="email" placeholder="Instructor Email">
+    <br><br>
+
+    <input type="password" id="password" placeholder="Password">
+    <br><br>
+
+    <button onclick="login()">Login</button>
+
+    <hr>
+
+    <h2>View Enrolled Students</h2>
+
+    <input
+        type="text"
+        id="courseId"
+        value="6b19726064b222e94b70e814"
+        placeholder="Course ID"
+    >
+    <br><br>
+
+    <button onclick="getStudents()">View Students</button>
+
+    <h3>Response:</h3>
+    <pre id="result">Please log in first.</pre>
+
+    <script>
+
+        let token = "";
+
+        // INSTRUCTOR LOGIN
+        async function login() {
+            try {
+                const response = await fetch(
+                    "http://localhost:3000/api/auth/login",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            email: document.getElementById("email").value,
+                            password: document.getElementById("password").value
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message);
+                }
+
+                if (data.user.role !== "instructor") {
+                    throw new Error("Please log in with an instructor account.");
+                }
+
+                token = data.token;
+
+                document.getElementById("result").textContent =
+                    "Instructor login successful!";
+
+            } catch (error) {
+                document.getElementById("result").textContent =
+                    error.message;
+            }
+        }
+
+        // GET STUDENTS ENROLLED IN COURSE
+        async function getStudents() {
+            if (!token) {
+                document.getElementById("result").textContent =
+                    "Please log in first.";
+                return;
+            }
+
+            try {
+                const courseId =
+                    document.getElementById("courseId").value;
+
+                const response = await fetch(
+                    "http://localhost:3000/api/enrollments/course/"
+                    + courseId + "/students",
+                    {
+                        headers: {
+                            "Authorization": "Bearer " + token
+                        }
+                    }
+                );
+
+                const data = await response.json();
+
+                document.getElementById("result").textContent =
+                    JSON.stringify(data, null, 2);
+
+            } catch (error) {
+                document.getElementById("result").textContent =
+                    error.message;
+            }
+        }
+
+    </script>
+
+</body>
+</html>

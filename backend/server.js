@@ -6,6 +6,8 @@ const connectDB = require("./config/db");
 
 const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
+const courseRoutes = require("./routes/courseRoutes");
+const enrollmentRoutes = require("./routes/enrollmentRoutes");
 
 const app = express();
 
@@ -27,6 +29,12 @@ app.use("/api/auth", authRoutes);
 // User routes
 app.use("/api/users", userRoutes);
 
+// Course routes
+app.use("/api/courses", courseRoutes);
+
+// Enrollment routes
+app.use("/api/enrollments", enrollmentRoutes);
+
 // Start server
 const PORT = 3000;
 
@@ -39,5 +47,6 @@ const startServer = async () => {
 };
 
 startServer();
+
 
 
