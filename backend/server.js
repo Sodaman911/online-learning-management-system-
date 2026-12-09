@@ -15,7 +15,13 @@ const app = express();
 
 // Middleware
 app.use(cors({
-    origin: "http://127.0.0.1:5500"
+    origin: [
+        "http://127.0.0.1:5500",
+        "http://localhost:5500",
+        "https://pathshala-rcer.onrender.com"
+    ],
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
 }));
 
 app.use(express.json());
@@ -34,7 +40,7 @@ app.use("/api/lessons", lessonRoutes);
 app.use("/api/progress", progressRoutes);
 
 // Start server
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 const startServer = async () => {
     await connectDB();
@@ -45,8 +51,3 @@ const startServer = async () => {
 };
 
 startServer();
-
-
-
-
-
