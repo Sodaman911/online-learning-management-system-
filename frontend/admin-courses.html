@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instructor Workspace | Pathshala</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="./index.html" class="logo">Pathshala<span>.</span></a>
+        <nav>
+            <a href="./index.html">Home</a>
+            <a href="./student-dashboard.html">Student Dashboard</a>
+        </nav>
+    </header>
+
+    <main class="admin-courses">
+        <h1>Instructor Workspace</h1>
+        <p>Create and manage your courses from one place.</p>
+
+        <section class="admin-form">
+            <h2 id="formHeading">Add New Course</h2>
+
+            <form id="courseForm">
+                <input type="hidden" id="courseId">
+
+                <input
+                    type="text"
+                    id="courseTitle"
+                    placeholder="Course Title"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="courseInstructor"
+                    placeholder="Instructor Name"
+                    required
+                >
+
+                <textarea
+                    id="courseDescription"
+                    placeholder="Course Description"
+                    required
+                ></textarea>
+
+                <button type="submit" id="submitCourse" class="btn">
+                    Add Course
+                </button>
+
+                <button type="button" id="cancelEdit" class="btn" hidden>
+                    Cancel
+                </button>
+            </form>
+        </section>
+
+        <section class="admin-course-list">
+            <h2>Your Courses</h2>
+            <div id="adminCourseList"></div>
+        </section>
+    </main>
+
+    <script src="./script.js"></script>
+</body>
+</html>

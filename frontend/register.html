@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration - Pathshala</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h2>Pathshala</h2>
+        <nav>
+            <a href="index.html">Home</a>
+        </nav>
+    </header>
+
+    <section class="register-section">
+        <div class="register-box">
+            <h1>Create Student Account</h1>
+            <p>Join Pathshala and start learning today!</p>
+
+            <form id="registerForm">
+                <input type="text" id="name"
+                    placeholder="Full Name" required>
+
+                <input type="email" id="email"
+                    placeholder="Email Address" required>
+
+                <input type="password" id="password"
+                    placeholder="Password" minlength="6" required>
+
+                <input type="password" id="confirmPassword"
+                    placeholder="Confirm Password" minlength="6" required>
+
+                <button type="submit">Register</button>
+            </form>
+
+            <p id="message"></p>
+
+            <p>Already have an account?
+                <a href="login.html">Login here</a>
+            </p>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Pathshala</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h2>Pathshala</h2>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html#courses">Courses</a>
+            <a href="login.html">Logout</a>
+        </nav>
+    </header>
+
+    <main class="student-dashboard">
+
+        <section class="dashboard-welcome">
+            <div>
+                <p class="dashboard-label">STUDENT PORTAL</p>
+                <h1>Welcome Back, Student!</h1>
+                <p>Keep learning, keep growing, and achieve your goals with Pathshala.</p>
+                <a href="index.html#courses" class="dashboard-btn">
+                    Explore Courses
+                </a>
+            </div>
+            <div class="welcome-icon">🎓</div>
+        </section>
+
+        <section class="dashboard-overview">
+            <h2>Your Learning Overview</h2>
+            <p>Here is a quick look at your learning activity.</p>
+
+            <div class="dashboard-container">
+
+                <div class="dashboard-card">
+                    <div class="card-icon">📚</div>
+                    <h3>My Courses</h3>
+                    <p>Explore courses and continue your learning journey.</p>
+                    <a href="index.html#courses">View Courses →</a>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-icon">📈</div>
+                    <h3>My Progress</h3>
+                    <p>Keep track of your learning progress.</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <strong>0% Completed</strong>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-icon">👤</div>
+                    <h3>My Profile</h3>
+                    <p>Manage and review your student information.</p>
+                </div>
+
+            </div>
+        </section>
+
+<section class="dashboard-overview">
+    <h2>Available Courses</h2>
+    <p>Choose a course and start learning.</p>
+    <div id="availableCourses" class="dashboard-container"></div>
+</section>
+
+<section class="dashboard-overview">
+    <h2>My Enrolled Courses</h2>
+    <p>Courses you have joined will appear here.</p>
+    <div id="enrolledCourses" class="dashboard-container"></div>
+</section>
+
+        <section class="dashboard-message">
+            <h2>Every Step Counts!</h2>
+            <p>Stay curious, practice regularly, and make progress every day.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Pathshala. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
